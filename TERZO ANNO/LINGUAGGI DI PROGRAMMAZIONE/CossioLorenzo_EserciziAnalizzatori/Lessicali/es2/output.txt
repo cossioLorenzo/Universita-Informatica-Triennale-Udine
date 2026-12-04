@@ -1,0 +1,48 @@
+Trovato 162.43
+Tipo: frazionario
+NumCifre: 5
+
+Trovato 1234
+Tipo: intero
+NumCifre: 4
+
+Trovato +2.
+Tipo: frazionario
+NumCifre: 1
+
+Trovato -0.1
+Tipo: frazionario
+NumCifre: 2
+
+Trovato 213
+Tipo: intero
+NumCifre: 3
+
+Trovato -121e-12
+Tipo: floating point
+NumCifre: 5
+
+Trovato +99E0
+Tipo: floating point
+NumCifre: 3
+
+Trovato 33.E-19
+Tipo: floating point
+NumCifre: 4
+
+Trovato +5
+Tipo: intero
+NumCifre: 1
+
+Trovato 10
+Tipo: intero
+NumCifre: 2
+
+Trovato +20
+Tipo: intero
+NumCifre: 2
+
+Trovato -30
+Tipo: intero
+NumCifre: 2
+

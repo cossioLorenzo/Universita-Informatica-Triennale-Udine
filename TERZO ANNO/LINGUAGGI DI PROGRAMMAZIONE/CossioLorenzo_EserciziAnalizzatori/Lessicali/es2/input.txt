@@ -1,0 +1,7 @@
+Validi: 162.43 1234 +2. -0.1
+Non valido: bjfebh213f
+
+Validi floating point:
+-121e-12 +99E0
+33.E-19e+5 (viene spezzato tra il diciannove ed la e, viene riconosciuto quindi +cinque)
+10+20-30e (viene riconosciuto dieci, +venti e -trenta)

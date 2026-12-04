@@ -8,3 +8,10 @@ partialSums :: Num a => [a] -> [a]
 partialSums [] = [0]
 partialSums x = [sum (take a x) | a<-[1..(length x)]]
 
+partialSums2 x = aux x 0
+  where
+    aux :: Num a => [a] -> a -> [a]
+    aux [] _ = []
+    aux (x:xs) z = (x+z) : aux xs (x+z) 
+
+

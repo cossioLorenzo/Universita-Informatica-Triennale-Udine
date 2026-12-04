@@ -1,0 +1,77 @@
+5) Un frammento del linguaggio Java formato da:
+- identificatori,
+- costanti numeriche,
+- espressioni aritmetiche con le 4 operazioni e confronti <, ==,
+- assegnazione =, assegnazione con incremento +=,
+- if else,
+- ciclo while,
+- separatori ; e blocchi { }
+
+L'analizzatore deve restituire l'albero della struttura sintattica del comando
+ricevuto in ingresso. Si presti attenzione all'ambiguita' del dangling else:
+in if (a) if (b) x = 1; else x = 2; l'else va associato all'if piu' interno,
+come in Java.
+
+GRAMMATICA:
+
+input             -->  ε | input comando
+comando           -->  comandoCompleto | comandoIncompleto
+comandoCompleto   -->  ID = expr ; | ID += expr ;
+          	       | IF ( expr ) comandoCompleto ELSE comandoCompleto
+          	       | while ( expr ) comandoCompleto
+                       | { comandi }
+comandoIncompleto -->  IF ( expr ) comando
+          	       | IF ( expr ) comandoCompleto ELSE comandoIncompleto
+          	       | while ( expr ) comandoIncompleto
+comandi           -->  ε | comandi comando
+expr              -->  ID | NUMBER | ( expr )
+                       | expr + expr | expr - expr | expr * expr | expr / expr
+                       | expr < expr | expr == expr | expr > expr
+
+Ordine decrescente operatori: *,/,+,-,>,<,==
+Si forza che i comandi = ed += terminano con ';'
+
+Si distingue tra comando (esattamente un comando) e comandi (>=0 comandi)
+Inoltre, all'interno di comando di distingue comando completo da incompleto dovuto al dangling else.
+Dangling else: l’else va all’if più interno libero, come in Java. 
+Si risolve separando tra comandi completi (if "non sta aspettando" un else) e incompleti(if sta aspettando un else), 
+e imponendo che tra if (...) ed else ci possa essere solo un comando completo.
+La distinzione tra comando completo è concettualemente verificabile da un aggiunta di un else alla fine
+Se questo else è sbagliato a livello sintattico --> comando completo
+Se questo else può essere associato ad un if --> comando incompleto
+Ad esempio:
+if (a) if(b) x=1; else x=2; è incompleto (l'aggiunta di un else concluderebbe il primo if)
+{if (a) x = 1;} è completo (l'aggiunta di un else non avrebbe senso a causa delle graffe)
+
+Comando completo e incompleto risolvono l'ambiguità del dangling else
+
+Ad esempio: if (a) if (b) x = 1; else x = 2;   diventa
+comando -> comandoIncompleto -> IF (a) comando -> IF (ID -> a) comando
+e il comando a seguito del IF si trasforma facilmente nel comando if-else tramite comandoCompleto
+
+Si nota che questa derivazione è unica (trasformando il comando iniziale in comandoCompleto non si potrebbe fare
+un comando che coinvolge solo l'IF senza ELSE)
+
+In generale:
+comandoCompleto --> si include if-else, i comandi =,+=, i blocchi {} e while con all'interno solo comandi completi
+
+comandoIncompleto --> IF senza else, IF-ELSE ma all'ELSE segue un comando incompleto (quindi che coinvolge un IF senza else)
+                      while con comando incompleto (necessario se si vuole avere while(a) if(b) comando )
+
+
+Da notare che l'unico mod affinchè l'else della del comando: 
+if (a) if (b) x = 1; else x = 2;
+
+si riferisca al primo if è aggiungere delle parentesi graffe:
+if (a){ if(b) x = 1;} else x = 2; 
+
+Difatti:
+comando->comandoCompleto -> IF (ID -> a) comandoCompleto ELSE comandoCompleto ->
+-> IF (ID -> a) { comandi } ELSE comandoCompleto -> IF (ID -> a) { comandoIncompleto } ELSE comandoCompleto -> etc 
+
+
+
+
+
+
+

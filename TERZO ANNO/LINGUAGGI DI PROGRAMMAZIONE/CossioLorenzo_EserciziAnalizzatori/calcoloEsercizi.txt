@@ -1,0 +1,19 @@
+Cossio Lorenzo
+m = numero matricola = 172843
+
+primo = m % n + 1
+secondo = ((m / n) % (n - 3) + primo + 1) % n + 1 
+
+Lessicali:
+n = 10;
+primo = 4     -->cartella es1
+secondo = 7   -->cartella es2
+
+Sintattici:
+n = 9
+primo = 8     -->cartella es1
+secondo = 5   -->cartella es2
+
+
+
+

@@ -1,0 +1,37 @@
+8) Sequenze di espressioni in linguaggio Scheme formate da:
+- identificatori
+- numeri interi
+- operazioni aritmetiche: +, *, -, con un numero variabile di argomenti, come in Scheme (es. (+ 1 2 3))
+- test di uguaglianza: =
+- i costrutti let e case
+L’analizzatore deve restituire gli alberi sintattici delle espressioni ricevute.
+
+
+GRAMMATICA:
+
+input        --> ε | input expr
+expr         --> ID | NUMBER
+                 | ( + exprs ) | ( - exprs ) | ( * exprs )
+                 | ( = expr expr )
+                 | ( LET ( assegnamenti ) exprs )
+                 | ( CASE expr clausole )
+exprs        --> ε | exprs expr
+assegnamenti --> ( ID expr ) | assegnamenti ( ID expr )
+clausole     --> ε | clausole ( ( sequenza ) exprs )
+sequenza     --> NUMBER | sequenza NUMBER
+
+
+Si distingue tra espressione singola (expr) e 0 o più (>=0) espressioni (exprs) per evitare errori di sintassi.
+Ad esempio il simbolo "=" necessità di esattamente due espressioni (= expr1 expr2) dove expr1 ed expr2 sono necessariamente due simboli expr, 
+cosa non garantita se si adottasse un solo simbolo non terminale per caratterizzare >= 0 espressioni.
+
+Usando questa distinzione tra expr e exprs si permette inoltre la possibilità di operazioni con diversa arità
+Sia (+), (+ 1) (+ 1 2 3 4 5) sono accettati
+
+assegnamenti -> rappresenta gli assegnamenti locali in un let (almeno un assegnamento necessario). 
+		Sono un insieme di coppie (stringa, espressione)
+
+clausole -> clausole del case (insieme di numeri a cui segue un espressione)
+
+sequenza -> sequenze di >=1 numeri usata nelle clausole del case
+

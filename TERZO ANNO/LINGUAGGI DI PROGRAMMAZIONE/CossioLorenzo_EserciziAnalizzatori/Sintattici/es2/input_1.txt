@@ -1,0 +1,33 @@
+x = 1;
+
+y += 2 * 3 + 4;
+
+r = a - b - c;
+
+z = (a + b) * c - d / 2;
+
+w = a < b;
+
+v = a == b + 1;
+
+if (a) x = 1;
+
+if (a) x = 1; else x = 2;
+
+if (a) if (b) x = 1; else x = 2;
+
+if (a) { if (b) x = 1; } else x = 2;
+
+while (i < 10) i += 1;
+
+while (i < 10) { 
+	s += i; 
+	i += 1; 
+}
+
+if (a < b) { x = 1; y = 2; } else { x = 3; }
+
+{     }
+
+while(a>2) if(b) b=b-1;
+

@@ -1,0 +1,13 @@
+Validi: MCMXCIX e XXV
+Non validi: asXXjj di mi MMMM IIII VX
+
+Numeri validi se isolati da spazi oppure se si trovano in mezzo
+ad (':,;!?."|/\): MMXXIV! .C X? "V" 'CC' :M MX; ,I, |VIII| /I/ \MCLXI\
+
+Numeri non validi se in mezzo ad altre parole: sbhjfbhjwdCCChbshd
+o se in minuscolo: xxv ii 
+Non valido se presente _: __XIX__
+
+Non valido numeri >=4000: MMMM MMMMV
+
+Massimo numero valido: MMMCMXCIX
