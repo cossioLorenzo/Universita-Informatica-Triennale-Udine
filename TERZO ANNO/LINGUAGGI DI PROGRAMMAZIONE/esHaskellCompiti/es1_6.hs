@@ -15,3 +15,5 @@ primes2 :: [Int]
 primes2 = filterPrime [2..]
   where
     filterPrime (p:xs) = p : filterPrime [x | x <- xs, (mod x p) /= 0]
+
+--done

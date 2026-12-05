@@ -12,4 +12,6 @@ mcd2 :: Int -> Int -> Int
 mcd2 a b | a < b = mcd2 b a
 mcd2 a 0 = a
 mcd2 a b = head [x | x <- [b,b-1..1], (mod a x) == 0, (mod b x) == 0]
- 
+
+
+--done 
