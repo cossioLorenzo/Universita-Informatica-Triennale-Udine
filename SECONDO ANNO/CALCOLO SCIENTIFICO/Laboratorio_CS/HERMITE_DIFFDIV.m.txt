@@ -1,0 +1,82 @@
+function coeff = mie_diff_div_hermite(x, y, dy)
+% x: nodi [x0, ..., xn]
+% y: valori [y0, ..., yn]
+% dy: derivate [dy0, ..., dyn]
+
+n = length(x);
+N = 2*n; % Numero di righe della tabella raddoppiata
+
+% 1. CREAZIONE VETTORI RADDOPPIATI (z e Q)
+z = zeros(N, 1);
+Q = zeros(N, N);
+
+for i = 1:n
+    z(2*i-1) = x(i);
+    z(2*i)   = x(i);
+    Q(2*i-1, 1) = y(i);
+    Q(2*i, 1)   = y(i);
+end
+
+% 2. CALCOLO PRIMA COLONNA DELLE DIFFERENZE (Ordine 1)
+% Qui applichiamo la regola speciale per le derivate
+for i = 2:2:N
+    % Tra nodi uguali (z_2i e z_2i-1) mettiamo la derivata
+    Q(i, 2) = dy(i/2); 
+
+    % Tra nodi diversi (z_2i+1 e z_2i) usiamo la formula standard
+    if i < N
+        Q(i+1, 2) = (Q(i+1, 1) - Q(i, 1)) / (z(i+1) - z(i));
+    end
+end
+
+% 3. CALCOLO RESTO DELLA TABELLA (Dall'ordine 2 in poi)
+% Da qui in poi è identico a Newton standard
+for j = 3:N
+    for i = j:N
+        Q(i, j) = (Q(i, j-1) - Q(i-1, j-1)) / (z(i) - z(i-j+1));
+    end
+end
+
+% I coefficienti sono sulla diagonale (o prima riga a seconda dello stile)
+coeff = diag(Q);
+end
+
+function p = valuta_hermite(coeff, x, tt)
+% coeff: i coefficienti di Hermite
+% x: i nodi ORIGINALI
+% tt: punti di valutazione
+
+% Raddoppiamo i nodi per farli combaciare con i coefficienti
+z = zeros(length(coeff), 1);
+for i = 1:length(x)
+    z(2*i-1) = x(i);
+    z(2*i) = x(i);
+end
+
+% Usiamo Horner (lo stesso di Newton)
+n = length(coeff);
+p = coeff(n) * ones(size(tt));
+for k = n-1:-1:1
+    p = coeff(k) + (tt - z(k)) .* p;
+end
+end
+
+
+%% --- SETUP ---
+x_nodi = [0; 1];
+y_nodi = [1; 2];
+dy_nodi = [0; 1];
+
+%% --- CALCOLO ---
+c_hermite = mie_diff_div_hermite(x_nodi, y_nodi, dy_nodi);
+
+%% --- DISEGNO ---
+tt = linspace(-0.2, 1.2, 100);
+yy = valuta_hermite(c_hermite, x_nodi, tt);
+
+figure;
+plot(tt, yy, 'b-', 'LineWidth', 2); hold on;
+plot(x_nodi, y_nodi, 'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r');
+% Disegniamo le tangenti per verifica visiva
+quiver(x_nodi, y_nodi, [1;1], dy_nodi, 0.3, 'g', 'MaxHeadSize', 0.5);
+grid on; title('Interpolazione di Hermite (Posizione + Pendenza)');
