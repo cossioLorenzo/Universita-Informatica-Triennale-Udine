@@ -7,4 +7,17 @@
 scale :: Num a => a -> [[a]] -> [[a]]
 scale n xs = [[n*b | b<-a] | a<-xs]
 
-scale2 n xs = map (map (* n)) xs 
+-- il primo map considera come un elemento ogni riga, il secondo map invece ogni elemento di ogni riga
+scale2 n xs = map (map (* n)) xs  
+
+--ricorsione esplicita
+addMat :: Num a => [[a]] -> [[a]] -> [[a]]
+addMat [] [] = []
+addMat (x:xs) (y:ys) = addRow x y : addMat xs ys
+  where
+    addRow :: Num a => [a] -> [a] -> [a]
+    addRow [] [] = []
+    addRow (a:as) (b:bs) = (a+b) : addRow as bs
+
+-- map (?) 
+-- done

@@ -21,4 +21,6 @@ compress2 xs = foldr funAux [] xs
     funAux x (y:ys) | x==y = (y:ys)
                     | otherwise = x:y:ys
 
+--done
+
 

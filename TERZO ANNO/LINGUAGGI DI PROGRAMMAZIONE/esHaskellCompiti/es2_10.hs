@@ -14,4 +14,4 @@ partialSums2 x = aux x 0
     aux [] _ = []
     aux (x:xs) z = (x+z) : aux xs (x+z) 
 
-
+--done
