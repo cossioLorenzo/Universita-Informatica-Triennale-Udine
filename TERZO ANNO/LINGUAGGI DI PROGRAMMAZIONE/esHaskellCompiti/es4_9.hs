@@ -1,0 +1,7 @@
+-- 9. ⋆ Si scriva una funzione delete che rimuove un valore da un BST. Un nodo con due figli si
+--    elimina sostituendone il valore con il minimo del sottoalbero destro, che viene a sua volta
+--    rimosso.
+--    toList (delete 5 t1) == [1,2,3,4,6,8]
+--    delete 7 t1 == t1
+--
+--
