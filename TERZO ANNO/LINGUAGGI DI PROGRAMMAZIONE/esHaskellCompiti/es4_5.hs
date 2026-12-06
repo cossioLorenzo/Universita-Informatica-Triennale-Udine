@@ -19,12 +19,21 @@ insert a (Node n l r) | a > n     = (Node n l (insert a r))
                       | a < n     = (Node n (insert a l) r)
                       | otherwise = (Node n l r)
 fromList xs = foldl (\acc x -> (insert x acc)) Void xs
+--
 
+--visite in order
+-- toList con ++
 slowToList :: Ord a => BST a -> [a]
 slowToList Void = []
 slowToList (Node n l r) = slowToList l ++ (n: slowToList r)
 
+--toList ricorsivo con par. di accumulo
 toList t = funAux t []
   where
     funAux Void z = z
     funAux (Node n l r) z = funAux l (n : funAux r z)
+
+treeSort :: Ord a => [a] -> [a]
+treeSort xs = toList (fromList xs)
+
+-- done
